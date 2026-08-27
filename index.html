@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Honda Service Operations Training - Fort Worth</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f172a;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* Hidden Radio Inputs for Tabs */
+    input[type="radio"] { display: none; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    header h2 { font-size: 1.05rem; font-weight: 400; color: #cbd5e1; margin-top: 4px; }
+
+    /* Navigation Bar */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      z-index: 1000;
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 8px 6px;
+      gap: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-wrapper::-webkit-scrollbar { display: none; }
+
+    .tab-label {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    /* Active Tab Label Styling */
+    #tab-hotel:checked ~ .nav-wrapper label[for="tab-hotel"],
+    #tab-weather:checked ~ .nav-wrapper label[for="tab-weather"],
+    #tab-food:checked ~ .nav-wrapper label[for="tab-food"],
+    #tab-bars:checked ~ .nav-wrapper label[for="tab-bars"],
+    #tab-coffee:checked ~ .nav-wrapper label[for="tab-coffee"],
+    #tab-explore:checked ~ .nav-wrapper label[for="tab-explore"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Panels Container */
+    .container { max-width: 600px; margin: 16px auto 0; padding: 0 16px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease-in-out; }
+
+    /* Show Active Panel */
+    #tab-hotel:checked ~ .container #panel-hotel,
+    #tab-weather:checked ~ .container #panel-weather,
+    #tab-food:checked ~ .container #panel-food,
+    #tab-bars:checked ~ .container #panel-bars,
+    #tab-coffee:checked ~ .container #panel-coffee,
+    #tab-explore:checked ~ .container #panel-explore {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .card.highlight { border-left: 5px solid var(--accent); background-color: #fffaf0; }
+    .card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 4px; }
+    .card h3 a { color: var(--primary); text-decoration: none; }
+    .card h3 a:hover { text-decoration: underline; }
+    
+    .action-link {
+      display: inline-block;
+      color: #2563eb;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .action-link:hover { text-decoration: underline; }
+    .card p { font-size: 0.92rem; color: var(--text); }
+    
+    .tag {
+      display: inline-block;
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-right: 4px;
+    }
+
+    .btn-main {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 10px;
+      box-shadow: 0 2px 4px rgba(37,99,235,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <input type="radio" id="tab-hotel" name="tabs" checked>
+  <input type="radio" id="tab-weather" name="tabs">
+  <input type="radio" id="tab-food" name="tabs">
+  <input type="radio" id="tab-bars" name="tabs">
+  <input type="radio" id="tab-coffee" name="tabs">
+  <input type="radio" id="tab-explore" name="tabs">
+
+  <header>
+    <h1>Honda Service Operations Training</h1>
+    <h2>Fort Worth, Texas</h2>
+  </header>
+
+  <div class="nav-wrapper">
+    <label for="tab-hotel" class="tab-label">🏨 Hotel</label>
+    <label for="tab-weather" class="tab-label">☀️ Weather</label>
+    <label for="tab-food" class="tab-label">🍽️ Food</label>
+    <label for="tab-bars" class="tab-label">🍻 Bars</label>
+    <label for="tab-coffee" class="tab-label">☕ Coffee</label>
+    <label for="tab-explore" class="tab-label">🗺️ Explore</label>
+  </div>
+
+  <div class="container">
+
+    <div id="panel-hotel" class="tab-panel">
+      <div class="card">
+        <h3><a href="https://www.hilton.com/en/hotels/ftwmtup-the-nobleman-fort-worth/" target="_blank">The Nobleman Fort Worth</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX+76104" target="_blank">📍 503 Bryan Ave, Fort Worth, TX</a><br>
+        <a class="action-link" href="tel:6824323000">📞 (682) 432-3000</a>
+        <p style="margin-top:6px;"><strong>Property Details:</strong> Located in a restored 1911 fire station in the Near Southside district. Features modern rooms, an outdoor pool, and an elevated atmosphere.</p>
+        <span class="tag">Tapestry Collection</span>
+      </div>
+    </div>
+
+    <div id="panel-weather" class="tab-panel">
+      <div class="card">
+        <h3>Fort Worth Forecast</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">
+          Tap below to open Google's native, ad-free mobile weather forecast for the Fort Worth area.
+        </p>
+        <a class="btn-main" href="https://www.google.com/search?q=weather+fort+worth+tx" target="_blank">
+          🌤️ Open Live Weather
+        </a>
+      </div>
+    </div>
+
+    <div id="panel-food" class="tab-panel">
+      <div class="card highlight">
+        <h3><a href="https://www.panthercitybbq.com/" target="_blank">⭐ Panther City BBQ</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=201+E+Hattie+St,+Fort+Worth,+TX" target="_blank">📍 201 E Hattie St</a>
+        <p><strong>Must-Try:</strong> Ranked among the best Texas BBQ. Renowned for brisket, pork belly poppers, and brisket elote. Get here early.</p>
+        <span class="tag">Texas BBQ</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://heimbbq.com/" target="_blank">Heim Barbecue</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=1109+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1109 W Magnolia Ave</a>
+        <p>Another iconic Near Southside BBQ joint famous for inventing bacon burnt ends. Highly recommended.</p>
+        <span class="tag">Texas BBQ</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.hilton.com/en/hotels/ftwmtup-the-nobleman-fort-worth/dining/" target="_blank">Duchess</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX" target="_blank">📍 503 Bryan Ave (In Hotel)</a>
+        <p>Curated by Top Chef Casey Thompson. Elevated American cuisine directly on site for when you don't want to travel.</p>
+        <span class="tag">Upscale American</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.shinjuku-station.com/" target="_blank">Shinjuku Station</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=711+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 711 W Magnolia Ave</a>
+        <p>A vibrant izakaya offering fresh sushi, small plates, and a curated Japanese sake selection.</p>
+        <span class="tag">Japanese</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.gametheorytx.com/" target="_blank">Game Theory Restaurant + Bar</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=804+S+Main+St,+Fort+Worth,+TX" target="_blank">📍 804 S Main St</a>
+        <p>A unique dining experience offering craft cocktails, great food, and a massive library of board games to play while you eat.</p>
+        <span class="tag">American</span>
+        <span class="tag">Board Games</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.cocoshrimp.com/" target="_blank">Coco Shrimp</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=318+Bryan+Ave,+Fort+Worth,+TX" target="_blank">📍 318 Bryan Ave</a>
+        <p>Incredibly popular spot serving up Hawaiian-style garlic shrimp plates, tacos, and rice in a super laid-back, coastal atmosphere.</p>
+        <span class="tag">Seafood</span>
+        <span class="tag">Hawaiian</span>
+      </div>
+    </div>
+
+    <div id="panel-bars" class="tab-panel">
+      <div class="card">
+        <h3><a href="https://www.nickelcitybar.com/" target="_blank">Nickel City</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=212+S+Main+St,+Fort+Worth,+TX" target="_blank">📍 212 S Main St</a>
+        <p>A popular retro-style neighborhood bar known for excellent craft cocktails, cold beer, and great sliders.</p>
+        <span class="tag">Cocktails</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.theusualbar.com/" target="_blank">The Usual</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=1408+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1408 W Magnolia Ave</a>
+        <p>A staple craft cocktail lounge on Magnolia Avenue featuring a low-lit atmosphere and classical mixology.</p>
+        <span class="tag">Lounge</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://hopfusionaleworks.com/" target="_blank">HopFusion Ale Works</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=200+E+Broadway+Ave,+Fort+Worth,+TX" target="_blank">📍 200 E Broadway Ave</a>
+        <p>Award-winning local craft brewery located just a short walking distance from the hotel.</p>
+        <span class="tag">Local Brewery</span>
+      </div>
+    </div>
+
+    <div id="panel-coffee" class="tab-panel">
+      <div class="card">
+        <h3><a href="https://www.pariscoffeeshop.com/" target="_blank">Paris Coffee Shop</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=704+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 704 W Magnolia Ave</a>
+        <p>Historic diner operating since 1926, fully renovated and serving top-quality coffee and breakfast fare.</p>
+        <span class="tag">Breakfast</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.cherrycoffeetx.com/" target="_blank">Cherry Coffee Shop</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=1121+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1121 W Magnolia Ave</a>
+        <p>Modern, bright espresso bar pulling shots from top roasters, accompanied by homemade pastries.</p>
+        <span class="tag">Espresso Bar</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.avocacoffee.com/" target="_blank">Avoca Coffee Roasters</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=1311+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1311 W Magnolia Ave</a>
+        <p>Artisanal micro-roastery offering cold brews, pour-overs, and locally roasted beans.</p>
+        <span class="tag">Micro-Roastery</span>
+      </div>
+    </div>
+
+    <div id="panel-explore" class="tab-panel">
+      <div class="card">
+        <h3><a href="https://www.southmaindistricttx.com/" target="_blank">South Main Village</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=S+Main+St,+Fort+Worth,+TX" target="_blank">📍 S Main St Corridor</a>
+        <p>The hotel's immediate neighborhood filled with street art murals, local boutiques, and taprooms.</p>
+        <span class="tag">Walkable</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://www.fortworth.com/things-to-do/attractions/fort-worth-water-gardens/" target="_blank">Fort Worth Water Gardens</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=1502+Commerce+St,+Fort+Worth,+TX" target="_blank">📍 1502 Commerce St</a>
+        <p>An iconic architectural urban park with cascading water features and calming stone pathways.</p>
+        <span class="tag">Landmark</span>
+      </div>
+
+      <div class="card">
+        <h3><a href="https://trinitytrailsfw.com/" target="_blank">Trinity Trails</a></h3>
+        <a class="action-link" href="https://maps.google.com/?q=Trinity+River+Trails,+Fort+Worth,+TX" target="_blank">📍 Trinity River Access Points</a>
+        <p>Over 100 miles of paved trails connecting Fort Worth's parks and districts along the river.</p>
+        <span class="tag">Outdoors</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
