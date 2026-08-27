@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Honda Service Operations Training - Fort Worth</title>
+  
   <style>
     :root {
+      /* Light Theme Variables */
       --primary: #1e3a8a;
       --primary-dark: #0f172a;
       --accent: #d97706;
@@ -14,6 +16,24 @@
       --text: #1e293b;
       --text-muted: #64748b;
       --border: #e2e8f0;
+      --nav-bg: #ffffff;
+      --shadow: rgba(0,0,0,0.08);
+      --highlight-bg: #fffaf0;
+    }
+
+    /* Dark Theme Variables */
+    [data-theme="dark"] {
+      --primary: #60a5fa;
+      --primary-dark: #1e3a8a;
+      --accent: #fbbf24;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --nav-bg: #1e293b;
+      --shadow: rgba(0,0,0,0.4);
+      --highlight-bg: #2d261b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +43,8 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 40px;
+      padding-bottom: 60px;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     /* Hidden Radio Inputs for Tabs */
@@ -31,46 +52,76 @@
 
     /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, var(--primary-dark), #1e3a8a);
       color: #ffffff;
-      text-align: center;
       padding: 24px 16px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      position: relative;
     }
-    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    header h2 { font-size: 1.05rem; font-weight: 400; color: #cbd5e1; margin-top: 4px; }
+    .header-content {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-titles h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .header-titles h2 { font-size: 1rem; font-weight: 400; color: #cbd5e1; margin-top: 2px; }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+    .theme-toggle svg { width: 20px; height: 20px; fill: currentColor; }
 
     /* Navigation Bar */
     .nav-wrapper {
       position: sticky;
       top: 0;
-      background: #ffffff;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      background: var(--nav-bg);
+      box-shadow: 0 2px 4px var(--shadow);
       z-index: 1000;
       display: flex;
       overflow-x: auto;
       white-space: nowrap;
-      padding: 8px 6px;
-      gap: 6px;
+      padding: 10px 8px;
+      gap: 8px;
       -webkit-overflow-scrolling: touch;
+      transition: background-color 0.3s ease;
     }
     .nav-wrapper::-webkit-scrollbar { display: none; }
 
     .tab-label {
-      background: #f1f5f9;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 14px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 20px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
       transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Active Tab Label Styling */
+    #tab-agenda:checked ~ .nav-wrapper label[for="tab-agenda"],
     #tab-hotel:checked ~ .nav-wrapper label[for="tab-hotel"],
     #tab-weather:checked ~ .nav-wrapper label[for="tab-weather"],
     #tab-food:checked ~ .nav-wrapper label[for="tab-food"],
@@ -80,13 +131,16 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
     }
 
     /* Panels Container */
-    .container { max-width: 600px; margin: 16px auto 0; padding: 0 16px; }
-    .tab-panel { display: none; animation: fadeIn 0.2s ease-in-out; }
+    .container { max-width: 600px; margin: 20px auto 0; padding: 0 16px; }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease-out forwards; opacity: 0; }
 
     /* Show Active Panel */
+    #tab-agenda:checked ~ .container #panel-agenda,
     #tab-hotel:checked ~ .container #panel-hotel,
     #tab-weather:checked ~ .container #panel-weather,
     #tab-food:checked ~ .container #panel-food,
@@ -97,7 +151,7 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -106,69 +160,194 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px var(--shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
-    .card.highlight { border-left: 5px solid var(--accent); background-color: #fffaf0; }
-    .card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 4px; }
+    .card.highlight { border-left: 5px solid var(--accent); background-color: var(--highlight-bg); }
+    .card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;}
     .card h3 a { color: var(--primary); text-decoration: none; }
     .card h3 a:hover { text-decoration: underline; }
     
+    .contact-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    
     .action-link {
-      display: inline-block;
-      color: #2563eb;
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      color: #3b82f6;
+      font-size: 0.95rem;
       text-decoration: none;
-      margin-top: 4px;
-      margin-bottom: 8px;
       font-weight: 500;
     }
     .action-link:hover { text-decoration: underline; }
-    .card p { font-size: 0.92rem; color: var(--text); }
+    
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: var(--border); color: var(--text); }
+    .copy-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .card p { font-size: 0.95rem; color: var(--text); margin-top: 8px; }
     
     .tag {
       display: inline-block;
-      background-color: #f1f5f9;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 3px 8px;
-      border-radius: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 600;
-      margin-top: 8px;
-      margin-right: 4px;
+      margin-top: 10px;
+      margin-right: 6px;
     }
 
-    .btn-main {
-      display: block;
+    /* Embedded Map */
+    .map-container {
       width: 100%;
-      text-align: center;
-      background-color: #2563eb;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* Timeline (Agenda) */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      margin-top: 12px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -22.5px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--card-bg);
+      box-shadow: 0 0 0 2px var(--border);
+    }
+    .timeline-time {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .timeline-title { font-weight: 600; font-size: 1rem; color: var(--text); }
+    .timeline-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+    .btn-main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #3b82f6;
       color: #ffffff;
       padding: 14px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      margin-top: 10px;
-      box-shadow: 0 2px 4px rgba(37,99,235,0.2);
+      margin-top: 12px;
+      box-shadow: 0 2px 4px rgba(59,130,246,0.3);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main:hover { background-color: #2563eb; }
+
+    /* Toast Notification */
+    .toast {
+      visibility: hidden;
+      min-width: 200px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 12px 16px;
+      position: fixed;
+      z-index: 2000;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.3s, bottom 0.3s;
+    }
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 50px;
     }
   </style>
 </head>
 <body>
 
-  <input type="radio" id="tab-hotel" name="tabs" checked>
-  <input type="radio" id="tab-weather" name="tabs">
-  <input type="radio" id="tab-food" name="tabs">
-  <input type="radio" id="tab-bars" name="tabs">
-  <input type="radio" id="tab-coffee" name="tabs">
-  <input type="radio" id="tab-explore" name="tabs">
+  <!-- Navigation Radios -->
+  <input type="radio" id="tab-agenda" name="tabs" onclick="saveTab('tab-agenda')">
+  <input type="radio" id="tab-hotel" name="tabs" checked onclick="saveTab('tab-hotel')">
+  <input type="radio" id="tab-weather" name="tabs" onclick="saveTab('tab-weather')">
+  <input type="radio" id="tab-food" name="tabs" onclick="saveTab('tab-food')">
+  <input type="radio" id="tab-bars" name="tabs" onclick="saveTab('tab-bars')">
+  <input type="radio" id="tab-coffee" name="tabs" onclick="saveTab('tab-coffee')">
+  <input type="radio" id="tab-explore" name="tabs" onclick="saveTab('tab-explore')">
 
   <header>
-    <h1>Honda Service Operations Training</h1>
-    <h2>Fort Worth, Texas</h2>
+    <div class="header-content">
+      <div class="header-titles">
+        <h1>Honda Service Operations Training</h1>
+        <h2>Fort Worth, Texas</h2>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+        <!-- Moon Icon -->
+        <svg id="moonIcon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <!-- Sun Icon (Hidden by default) -->
+        <svg id="sunIcon" viewBox="0 0 24 24" style="display: none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <div class="nav-wrapper">
+  <div class="nav-wrapper" id="navWrapper">
+    <label for="tab-agenda" class="tab-label">📅 Agenda</label>
     <label for="tab-hotel" class="tab-label">🏨 Hotel</label>
     <label for="tab-weather" class="tab-label">☀️ Weather</label>
     <label for="tab-food" class="tab-label">🍽️ Food</label>
@@ -179,20 +358,86 @@
 
   <div class="container">
 
+    <!-- NEW: Agenda Panel -->
+    <div id="panel-agenda" class="tab-panel">
+      <div class="card highlight">
+        <h3>Training Schedule - Day 1</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">8:00 AM</div>
+            <div class="timeline-title">Breakfast & Registration</div>
+            <div class="timeline-desc">Lobby area, The Nobleman Fort Worth</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">9:00 AM</div>
+            <div class="timeline-title">Welcome & Operations Overview</div>
+            <div class="timeline-desc">Main Conference Room. Keynote by Regional Director.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">10:30 AM</div>
+            <div class="timeline-title">Service Lane Efficiency</div>
+            <div class="timeline-desc">Breakout sessions focusing on intake metrics.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">12:00 PM</div>
+            <div class="timeline-title">Catered Lunch</div>
+            <div class="timeline-desc">Provided by Duchess Restaurant.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">1:30 PM</div>
+            <div class="timeline-title">Customer Retention Strategies</div>
+            <div class="timeline-desc">Interactive workshop.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">4:00 PM</div>
+            <div class="timeline-title">Wrap-up & Dismissal</div>
+            <div class="timeline-desc">Free time to explore Fort Worth!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENHANCED: Hotel Panel -->
     <div id="panel-hotel" class="tab-panel">
       <div class="card">
-        <h3><a href="https://www.hilton.com/en/hotels/ftwmtup-the-nobleman-fort-worth/" target="_blank">The Nobleman Fort Worth</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX+76104" target="_blank">📍 503 Bryan Ave, Fort Worth, TX</a><br>
-        <a class="action-link" href="tel:6824323000">📞 (682) 432-3000</a>
-        <p style="margin-top:6px;"><strong>Property Details:</strong> Located in a restored 1911 fire station in the Near Southside district. Features modern rooms, an outdoor pool, and an elevated atmosphere.</p>
+        <h3>
+          <a href="https://www.hilton.com/en/hotels/ftwmtup-the-nobleman-fort-worth/" target="_blank">The Nobleman Fort Worth</a>
+        </h3>
+        
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX+76104" target="_blank">📍 503 Bryan Ave, Fort Worth, TX</a>
+          <button class="copy-btn" onclick="copyToClipboard('503 Bryan Ave, Fort Worth, TX 76104', 'Address copied!')" aria-label="Copy Address">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+
+        <div class="contact-row">
+          <a class="action-link" href="tel:6824323000">📞 (682) 432-3000</a>
+          <button class="copy-btn" onclick="copyToClipboard('(682) 432-3000', 'Phone number copied!')" aria-label="Copy Phone">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+        
+        <p style="margin-top:10px;"><strong>Property Details:</strong> Located in a restored 1911 fire station in the Near Southside district. Features modern rooms, an outdoor pool, and an elevated atmosphere.</p>
+        
+        <!-- Interactive Map -->
+        <div class="map-container">
+          <iframe 
+            src="https://maps.google.com/maps?q=503+Bryan+Ave,+Fort+Worth,+TX+76104&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+            title="Hotel Map" 
+            loading="lazy">
+          </iframe>
+        </div>
+
         <span class="tag">Tapestry Collection</span>
+        <span class="tag">Free Wi-Fi</span>
       </div>
     </div>
 
     <div id="panel-weather" class="tab-panel">
       <div class="card">
         <h3>Fort Worth Forecast</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; margin-bottom: 16px;">
           Tap below to open Google's native, ad-free mobile weather forecast for the Fort Worth area.
         </p>
         <a class="btn-main" href="https://www.google.com/search?q=weather+fort+worth+tx" target="_blank">
@@ -204,67 +449,57 @@
     <div id="panel-food" class="tab-panel">
       <div class="card highlight">
         <h3><a href="https://www.panthercitybbq.com/" target="_blank">⭐ Panther City BBQ</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=201+E+Hattie+St,+Fort+Worth,+TX" target="_blank">📍 201 E Hattie St</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=201+E+Hattie+St,+Fort+Worth,+TX" target="_blank">📍 201 E Hattie St</a>
+          <button class="copy-btn" onclick="copyToClipboard('201 E Hattie St, Fort Worth, TX', 'Address copied!')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+        </div>
         <p><strong>Must-Try:</strong> Ranked among the best Texas BBQ. Renowned for brisket, pork belly poppers, and brisket elote. Get here early.</p>
         <span class="tag">Texas BBQ</span>
       </div>
 
       <div class="card">
         <h3><a href="https://heimbbq.com/" target="_blank">Heim Barbecue</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=1109+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1109 W Magnolia Ave</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=1109+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1109 W Magnolia Ave</a>
+        </div>
         <p>Another iconic Near Southside BBQ joint famous for inventing bacon burnt ends. Highly recommended.</p>
         <span class="tag">Texas BBQ</span>
       </div>
 
       <div class="card">
         <h3><a href="https://www.hilton.com/en/hotels/ftwmtup-the-nobleman-fort-worth/dining/" target="_blank">Duchess</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX" target="_blank">📍 503 Bryan Ave (In Hotel)</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=503+Bryan+Ave,+Fort+Worth,+TX" target="_blank">📍 503 Bryan Ave (In Hotel)</a>
+        </div>
         <p>Curated by Top Chef Casey Thompson. Elevated American cuisine directly on site for when you don't want to travel.</p>
         <span class="tag">Upscale American</span>
       </div>
 
       <div class="card">
         <h3><a href="https://www.shinjuku-station.com/" target="_blank">Shinjuku Station</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=711+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 711 W Magnolia Ave</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=711+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 711 W Magnolia Ave</a>
+        </div>
         <p>A vibrant izakaya offering fresh sushi, small plates, and a curated Japanese sake selection.</p>
         <span class="tag">Japanese</span>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://www.gametheorytx.com/" target="_blank">Game Theory Restaurant + Bar</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=804+S+Main+St,+Fort+Worth,+TX" target="_blank">📍 804 S Main St</a>
-        <p>A unique dining experience offering craft cocktails, great food, and a massive library of board games to play while you eat.</p>
-        <span class="tag">American</span>
-        <span class="tag">Board Games</span>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://www.cocoshrimp.com/" target="_blank">Coco Shrimp</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=318+Bryan+Ave,+Fort+Worth,+TX" target="_blank">📍 318 Bryan Ave</a>
-        <p>Incredibly popular spot serving up Hawaiian-style garlic shrimp plates, tacos, and rice in a super laid-back, coastal atmosphere.</p>
-        <span class="tag">Seafood</span>
-        <span class="tag">Hawaiian</span>
       </div>
     </div>
 
     <div id="panel-bars" class="tab-panel">
       <div class="card">
         <h3><a href="https://www.nickelcitybar.com/" target="_blank">Nickel City</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=212+S+Main+St,+Fort+Worth,+TX" target="_blank">📍 212 S Main St</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=212+S+Main+St,+Fort+Worth,+TX" target="_blank">📍 212 S Main St</a>
+        </div>
         <p>A popular retro-style neighborhood bar known for excellent craft cocktails, cold beer, and great sliders.</p>
         <span class="tag">Cocktails</span>
       </div>
 
       <div class="card">
-        <h3><a href="https://www.theusualbar.com/" target="_blank">The Usual</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=1408+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1408 W Magnolia Ave</a>
-        <p>A staple craft cocktail lounge on Magnolia Avenue featuring a low-lit atmosphere and classical mixology.</p>
-        <span class="tag">Lounge</span>
-      </div>
-
-      <div class="card">
         <h3><a href="https://hopfusionaleworks.com/" target="_blank">HopFusion Ale Works</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=200+E+Broadway+Ave,+Fort+Worth,+TX" target="_blank">📍 200 E Broadway Ave</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=200+E+Broadway+Ave,+Fort+Worth,+TX" target="_blank">📍 200 E Broadway Ave</a>
+        </div>
         <p>Award-winning local craft brewery located just a short walking distance from the hotel.</p>
         <span class="tag">Local Brewery</span>
       </div>
@@ -272,22 +507,19 @@
 
     <div id="panel-coffee" class="tab-panel">
       <div class="card">
-        <h3><a href="https://www.pariscoffeeshop.com/" target="_blank">Paris Coffee Shop</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=704+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 704 W Magnolia Ave</a>
-        <p>Historic diner operating since 1926, fully renovated and serving top-quality coffee and breakfast fare.</p>
-        <span class="tag">Breakfast</span>
-      </div>
-
-      <div class="card">
         <h3><a href="https://www.cherrycoffeetx.com/" target="_blank">Cherry Coffee Shop</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=1121+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1121 W Magnolia Ave</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=1121+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1121 W Magnolia Ave</a>
+        </div>
         <p>Modern, bright espresso bar pulling shots from top roasters, accompanied by homemade pastries.</p>
         <span class="tag">Espresso Bar</span>
       </div>
 
       <div class="card">
         <h3><a href="https://www.avocacoffee.com/" target="_blank">Avoca Coffee Roasters</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=1311+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1311 W Magnolia Ave</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=1311+W+Magnolia+Ave,+Fort+Worth,+TX" target="_blank">📍 1311 W Magnolia Ave</a>
+        </div>
         <p>Artisanal micro-roastery offering cold brews, pour-overs, and locally roasted beans.</p>
         <span class="tag">Micro-Roastery</span>
       </div>
@@ -296,27 +528,121 @@
     <div id="panel-explore" class="tab-panel">
       <div class="card">
         <h3><a href="https://www.southmaindistricttx.com/" target="_blank">South Main Village</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=S+Main+St,+Fort+Worth,+TX" target="_blank">📍 S Main St Corridor</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=S+Main+St,+Fort+Worth,+TX" target="_blank">📍 S Main St Corridor</a>
+        </div>
         <p>The hotel's immediate neighborhood filled with street art murals, local boutiques, and taprooms.</p>
         <span class="tag">Walkable</span>
       </div>
 
       <div class="card">
         <h3><a href="https://www.fortworth.com/things-to-do/attractions/fort-worth-water-gardens/" target="_blank">Fort Worth Water Gardens</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=1502+Commerce+St,+Fort+Worth,+TX" target="_blank">📍 1502 Commerce St</a>
+        <div class="contact-row">
+          <a class="action-link" href="https://maps.google.com/?q=1502+Commerce+St,+Fort+Worth,+TX" target="_blank">📍 1502 Commerce St</a>
+        </div>
         <p>An iconic architectural urban park with cascading water features and calming stone pathways.</p>
         <span class="tag">Landmark</span>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://trinitytrailsfw.com/" target="_blank">Trinity Trails</a></h3>
-        <a class="action-link" href="https://maps.google.com/?q=Trinity+River+Trails,+Fort+Worth,+TX" target="_blank">📍 Trinity River Access Points</a>
-        <p>Over 100 miles of paved trails connecting Fort Worth's parks and districts along the river.</p>
-        <span class="tag">Outdoors</span>
       </div>
     </div>
 
   </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast">Action successful!</div>
+
+  <script>
+    // --- Toast Notification Logic ---
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(function(){ toast.classList.remove("show"); }, 3000);
+    }
+
+    // --- Copy to Clipboard Logic ---
+    function copyToClipboard(text, successMessage) {
+      // Create a temporary textarea element
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      
+      // Select and copy
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Failed to copy text.');
+      }
+      
+      document.body.removeChild(el);
+    }
+
+    // --- State Persistence (Tabs) ---
+    function saveTab(tabId) {
+      localStorage.setItem('activeTab_HondaTraining', tabId);
+    }
+
+    // --- Theme Toggle Logic ---
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+    
+    function setTheme(isDark) {
+      if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        moonIcon.style.display = 'none';
+        sunIcon.style.display = 'block';
+        localStorage.setItem('theme_HondaTraining', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        moonIcon.style.display = 'block';
+        sunIcon.style.display = 'none';
+        localStorage.setItem('theme_HondaTraining', 'light');
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      setTheme(!isDark);
+    });
+
+    // --- Initialization on Load ---
+    window.addEventListener('DOMContentLoaded', (event) => {
+      // Restore Theme
+      const savedTheme = localStorage.getItem('theme_HondaTraining');
+      if (savedTheme === 'dark') {
+        setTheme(true);
+      } else if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // Fallback to system preference if no saved preference
+        setTheme(true);
+      }
+
+      // Restore Active Tab
+      const savedTab = localStorage.getItem('activeTab_HondaTraining');
+      if (savedTab) {
+        const tabElement = document.getElementById(savedTab);
+        if (tabElement) {
+          tabElement.checked = true;
+          
+          // Scroll navigation to ensure selected tab is visible
+          setTimeout(() => {
+             const label = document.querySelector(`label[for="${savedTab}"]`);
+             const navWrapper = document.getElementById('navWrapper');
+             if(label && navWrapper) {
+                 navWrapper.scrollTo({
+                     left: label.offsetLeft - 20,
+                     behavior: 'smooth'
+                 });
+             }
+          }, 100);
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>
